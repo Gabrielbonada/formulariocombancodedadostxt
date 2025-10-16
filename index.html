@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Notas</title>
+    <style>
+        /* Seu CSS permanece praticamente igual */
+        :root {
+            --bg: #f7f9fc;
+            --card: #ffffff;
+            --accent: #007bff;
+            --accent-dark: #0056b3;
+            --text: #1e293b;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            font-family: "Poppins", sans-serif;
+            color: var(--text);
+            gap: 30px;
+        }
+        form {
+            background: var(--card);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            gap: 20px;
+        }
+        h2 { color: var(--accent); }
+        input, button {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 14px;
+            border-radius: var(--radius);
+        }
+        input {
+            border: 1px solid #d0d7e1;
+            text-align: center;
+        }
+        input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+        }
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button:hover {
+            background: var(--accent-dark);
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="salvar.php" method="POST">
+        <h2>Gerenciador de Notas</h2>
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="text" name="nota" placeholder="Sua nota" required>
+        <input type="date" name="data" required>
+        <div class="actions">
+            <button type="submit">Salvar Nota</button>
+            <a href="listar.php"><button type="button">Ver Notas</button></a>
+        </div>
+    </form>
+
+</body>
+</html>
